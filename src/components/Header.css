@@ -1,0 +1,102 @@
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+}
+
+.site-header__mark {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.site-header__mark span { color: var(--teal); font-style: italic; }
+
+.site-header__search { flex: 1; max-width: 320px; }
+.site-header__search input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  background: var(--panel);
+}
+.site-header__search input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.site-header__nav { display: flex; gap: 28px; margin-left: auto; }
+
+.site-header__link {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+.site-header__link:hover, .site-header__link.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+.site-header__actions { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+
+.site-header__cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.site-header__count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.site-header__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.site-header__toggle span { width: 20px; height: 1.5px; background: var(--ink); }
+
+@media (max-width: 900px) {
+  .site-header__search { display: none; }
+}
+
+@media (max-width: 720px) {
+  .site-header__nav {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--panel);
+    flex-direction: column;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    max-height: 0;
+    overflow: hidden;
+  }
+  .site-header__nav.is-open { max-height: 240px; }
+  .site-header__nav .site-header__link { padding: 14px 32px; border-bottom: 1px solid var(--line); }
+  .site-header__toggle { display: flex; }
+}
